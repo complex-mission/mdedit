@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CM Markdown草稿编辑器</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#009245">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 800 800" aria-label="CM Markdown草稿编辑器" role="img">
+      <path fill="#009245" d="M644.82,800H155.18C69.48,800,0,730.52,0,644.82V155.18C0,69.48,69.48,0,155.18,0h489.64c85.7,0,155.18,69.48,155.18,155.18v489.64c0,85.7-69.48,155.18-155.18,155.18Z"/>
+      <path fill="#ffffff" d="M141.3,256.85c0-14.79,2.77-29.52,8.32-44.2,5.55-14.67,13.63-27.79,24.27-39.35,10.63-11.55,23.57-20.91,38.83-28.08,15.25-7.16,32.59-10.75,52-10.75,23.11,0,43.16,4.97,60.15,14.91,16.99,9.94,29.64,22.88,37.96,38.83l-43.68,30.51c-2.77-6.47-6.3-11.84-10.57-16.12-4.28-4.27-8.96-7.74-14.04-10.4-5.09-2.65-10.29-4.51-15.6-5.55-5.32-1.04-10.52-1.56-15.6-1.56-10.87,0-20.34,2.2-28.43,6.59-8.09,4.39-14.79,10.05-20.11,16.99-5.32,6.93-9.25,14.79-11.79,23.57-2.55,8.79-3.81,17.68-3.81,26.69,0,9.71,1.5,19.07,4.51,28.08,3,9.01,7.33,16.99,13,23.92,5.66,6.93,12.48,12.43,20.45,16.47,7.97,4.05,16.93,6.07,26.87,6.07,5.08,0,10.34-.63,15.77-1.91,5.43-1.27,10.63-3.23,15.6-5.89,4.97-2.65,9.53-6.12,13.69-10.4,4.16-4.27,7.51-9.53,10.05-15.77l46.46,27.39c-3.7,9.01-9.19,17.11-16.47,24.27-7.28,7.17-15.66,13.17-25.13,18.03-9.48,4.85-19.53,8.55-30.16,11.09-10.63,2.54-21.03,3.81-31.2,3.81-17.8,0-34.15-3.64-49.06-10.92-14.91-7.28-27.73-16.93-38.48-28.95-10.75-12.01-19.07-25.65-24.96-40.91-5.89-15.25-8.84-30.74-8.84-46.46ZM592.21,382v-147.34l-53.39,107.13h-30.51l-53.39-107.13v147.34h-56.86v-246.15h61.71l63.79,128.62,64.14-128.62h61.36v246.15h-56.85ZM343.95,665.53v-147.34l-53.39,107.13h-30.51l-53.39-107.13v147.34h-56.86v-246.15h61.71l63.79,128.62,64.14-128.62h61.36v246.15h-56.86ZM444.11,665.53v-246.15h91.87c20.34,0,38.14,3.24,53.39,9.71,15.25,6.47,28.02,15.25,38.31,26.35,10.28,11.09,18.03,24.09,23.23,39,5.2,14.91,7.8,30.8,7.8,47.67,0,18.72-2.89,35.65-8.67,50.79-5.78,15.14-14.04,28.08-24.79,38.83s-23.7,19.07-38.83,24.96c-15.14,5.89-31.95,8.84-50.44,8.84h-91.87ZM600.81,542.11c0-10.86-1.45-20.74-4.34-29.64-2.89-8.9-7.11-16.58-12.65-23.05-5.55-6.47-12.37-11.44-20.46-14.91-8.09-3.47-17.22-5.2-27.39-5.2h-35.02v146.3h35.02c10.4,0,19.64-1.85,27.74-5.55,8.09-3.69,14.85-8.84,20.28-15.43,5.43-6.59,9.59-14.33,12.48-23.23,2.89-8.9,4.34-18.66,4.34-29.3Z"/>
+    </svg>
+    <h1>CM Markdown</h1>
+    <span class="sub">草稿编辑器</span>
+  </div>
+  <div class="spacer"></div>
+  <div class="actions">
+    <button class="btn" id="about" title="关于最终排版效果">排版说明</button>
+    <button class="btn" id="source" aria-pressed="false" title="切换到纯源码模式">源码</button>
+    <button class="btn" id="download">下载 .md</button>
+    <button class="btn primary" id="copy">复制 Markdown</button>
+  </div>
+</header>
+
+<nav class="toolbar" id="toolbar">
+  <button class="tool" data-cmd="h1" title="⌘⌥1">H1</button>
+  <button class="tool" data-cmd="h2" title="⌘⌥2">H2</button>
+  <button class="tool" data-cmd="h3" title="⌘⌥3">H3</button>
+  <span class="sep"></span>
+  <button class="tool" data-cmd="bold" title="⌘B"><b>粗体</b></button>
+  <button class="tool" data-cmd="italic" title="⌘I"><em>斜体</em></button>
+  <button class="tool" data-cmd="strike" title="⌘⇧X"><s>删除线</s></button>
+  <button class="tool" data-cmd="inlinecode" title="⌘E">代码</button>
+  <span class="sep"></span>
+  <span class="menu-host">
+    <button class="tool has-menu" data-menu="size" aria-haspopup="true" aria-expanded="false">字号</button>
+    <span class="menu" id="menu-size" hidden></span>
+  </span>
+  <span class="menu-host">
+    <button class="tool has-menu" data-menu="color" aria-haspopup="true" aria-expanded="false">颜色</button>
+    <span class="menu wide" id="menu-color" hidden></span>
+  </span>
+  <span class="sep"></span>
+  <button class="tool" data-cmd="ul">列表</button>
+  <button class="tool" data-cmd="ol">编号</button>
+  <button class="tool" data-cmd="task">待办</button>
+  <button class="tool" data-cmd="quote">引用</button>
+  <span class="sep"></span>
+  <button class="tool" data-cmd="link" title="⌘K">链接</button>
+  <button class="tool" data-cmd="image" title="插入图片链接">图片</button>
+  <button class="tool" data-cmd="codeblock" title="⌘⇧K">代码块</button>
+  <button class="tool" data-cmd="table">表格</button>
+  <button class="tool" data-cmd="hr">分隔线</button>
+</nav>
+
+<main id="editor"></main>
+
+<footer>
+  <span id="count">0 字</span>
+  <span class="dot"></span>
+  <span id="pages">0 页稿纸</span>
+  <span class="dot"></span>
+  <span id="saved">就绪</span>
+  <span class="dot"></span>
+  <span id="images"></span>
+  <span class="spacer"></span>
+  <span id="hint"></span>
+</footer>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="about-title">
+    <h2 id="about-title">最终排版效果由目标网站决定</h2>
+
+    <p class="lead">
+      这个编辑器保证的是 <b>Markdown 文本本身正确</b>。你在这里看到的字体、行距、配色、
+      代码块底色，都是编辑器自己的样式，<b>不会跟着文本一起发布出去</b>。
+    </p>
+    <p>
+      同一份 Markdown 贴到不同网站，长相可能差很多——每个站点的解析器和 CSS 都不一样。
+      标题多大、引用什么颜色、表格有没有边框，全由目标网站说了算。
+    </p>
+
+    <h3>兼容性依次递减</h3>
+    <table class="compat">
+      <tr><td class="ok">基本通用</td><td>标题、粗体、斜体、列表、引用、链接、行内代码、代码块、分隔线</td></tr>
+      <tr><td class="mid">多数支持</td><td>表格、删除线、待办清单——属于 GFM 扩展，老式解析器可能不认</td></tr>
+      <tr><td class="no">很可能失效</td><td><b>字号、文字颜色、背景色</b></td></tr>
+    </table>
+
+    <h3>字号和颜色为什么特别容易失效</h3>
+    <p>Markdown 规范里<b>根本没有</b>字号和颜色。工具栏那两个按钮写进正文的其实是一段 HTML：</p>
+    <pre>&lt;span style="color:#B4544A"&gt;红字&lt;/span&gt;</pre>
+    <p>
+      能不能生效取决于目标网站放不放行这段 HTML。不少站点出于安全会过滤掉
+      <code>style</code> 属性甚至整个标签，那读者看到的要么是没颜色的纯文字，要么是一串标签源码。
+    </p>
+    <p class="tip">
+      建议<b>先发一篇只有一行彩色字的测试稿</b>，确认能显示再放心用。如果不行，
+      改用标题层级来表达轻重——那是 Markdown 里唯一稳妥的"字号"。
+    </p>
+
+    <div class="dialog-foot">
+      <label><input type="checkbox" id="dont-show"> 不再自动弹出</label>
+      <button class="btn primary" id="close-about">知道了</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>
